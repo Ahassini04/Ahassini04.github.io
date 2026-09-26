@@ -251,24 +251,38 @@
   })();
 
   /* =======================================================================
-     4. THREAD — the reading line sits 62% down the window.  Above it the
-     spine is gold; every knot that has crossed it lights up.
+     4. THREAD — the reading line sits 62% down the window.  The gold fill
+     runs down the spine to exactly that line; a card's string lights only
+     once the gold has reached its knot, and a section's capsule lights once
+     the reading line has passed it.
      ======================================================================= */
   (function () {
-    const lists = [...document.querySelectorAll(".tiles")];
+    const sections = [...document.querySelectorAll(".gsec")].map(sec => ({
+      capsule: sec.querySelector(".shead h2"),
+      tiles: sec.querySelector(".tiles"),
+      spine: sec.querySelector(".spine")
+    })).filter(x => x.tiles && x.spine);
     let queued = false;
     function update() {
       queued = false;
       const line = innerHeight * 0.62;
-      for (const tl of lists) {
-        const r = tl.getBoundingClientRect();
-        const f = clamp01((line - r.top) / r.height);
-        tl.style.setProperty("--fill", (f * 100).toFixed(2) + "%");
-        tl.classList.toggle("started", f > 0.002);
-        tl.classList.toggle("done", f >= 0.995);
-        tl.querySelectorAll(".t").forEach(t => {
+      for (const { capsule, tiles, spine } of sections) {
+        if (capsule) {
+          const c = capsule.getBoundingClientRect();
+          capsule.classList.toggle("reached", c.top + c.height / 2 <= line);
+        }
+        // measured against the spine itself (it stops short of the section's
+        // bottom), so the gold's leading edge sits exactly on the reading line
+        const s = spine.getBoundingClientRect();
+        const f = clamp01((line - s.top) / s.height);
+        const head = s.top + f * s.height;
+        tiles.style.setProperty("--fill", (f * 100).toFixed(2) + "%");
+        tiles.classList.toggle("started", f > 0.002);
+        tiles.classList.toggle("done", f >= 0.999);
+        tiles.querySelectorAll(".t").forEach(t => {
           const n = t.querySelector(".node");
-          t.classList.toggle("lit", !!n && n.getBoundingClientRect().top < line);
+          // the knot is centred on the bottom edge of its string
+          t.classList.toggle("lit", !!n && n.getBoundingClientRect().bottom <= head);
         });
       }
     }
