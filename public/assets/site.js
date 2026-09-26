@@ -17,8 +17,8 @@
      ======================================================================= */
   const CASES = {
     scholaris: {
-      kicker: "Current · UofT Libraries", title: "Scholaris — Scholars Portal",
-      meta: "Sept 2026 – Apr 2027 · Student Library Assistant, Repository Development",
+      kicker: "Current", title: "Scholaris — University of Toronto Libraries",
+      meta: "Sept 2026 – Apr 2027 · Repository Development",
       problem: "Canadian institutions each running their own research repository duplicates infrastructure and fragments discovery.",
       approach: "One shared national service on DSpace. I test and triage tooling issues across upgrades, script metadata checks against the DSpace REST API, and contribute fixes back to the open-source project.",
       outcome: "Supports a national service used by 30 Canadian institutions.",
@@ -36,7 +36,7 @@
       meta: "May 2025 – Aug 2026 · 16-month co-op",
       problem: "Shipping into an app that runs in millions of homes means a bug is expensive and coordination across platforms is the real work.",
       approach: "Broke an epic into 30+ tickets across iOS and Android, wrote XCTest coverage for every feature, and kept the CI pipeline green so releases stayed boring.",
-      outcome: "8+ features shipped into an app used across 2M+ homes, including the revamped smart camera Activity Feed.",
+      outcome: "Contributed to 8+ features in an app used across 2M+ homes, including the revamped smart camera Activity Feed.",
       flow: ["Epic → 30+ tickets", "iOS + Android", "Swift · GraphQL", "XCTest + CircleCI", "2M+ homes"],
       tags: ["Swift", "SwiftUI", "GraphQL", "Xcode", "CircleCI", "Jira", "Figma"],
       links: [["Private — employer codebase", null]],
@@ -69,7 +69,7 @@
       approach: "A location-aware scheduling engine that supports multiple calculation methods worldwide, with the compass and widgets built on native frameworks so they work without opening the app.",
       outcome: "Nearly 1,000 people use it, with a 5.0 rating from 27 App Store reviews. Founded and run solo since 2023.",
       flow: ["Device location", "Calculation method", "Prayer schedule", "Widgets & haptic Qibla"],
-      tags: ["Swift", "SwiftUI", "WidgetKit", "CoreLocation", "CoreHaptics", "Figma"],
+      tags: ["Swift", "SwiftUI", "WidgetKit", "CoreLocation", "Figma"],
       links: [["App Store", "https://apps.apple.com/us/app/ihsan/id6498401513"], ["ihsanpath.com", "https://www.ihsanpath.com"]],
       shots: [
         ["assets/img/ihsan-prayer-times.jpg", "Ihsan showing today's prayer times"],
@@ -78,7 +78,7 @@
       ],
       bullets: [
         "Founded and lead an iOS prayer-times app at nearly 1,000 users, owning its roadmap and architecture.",
-        "Built location-aware scheduling with CoreLocation supporting multiple calculation methods worldwide, plus a CoreHaptics Qibla compass and WidgetKit home- and lock-screen widgets.",
+        "Built location-aware scheduling with CoreLocation supporting multiple calculation methods worldwide, plus a haptic Qibla compass and WidgetKit home- and lock-screen widgets.",
         "Designed a tracking dashboard with chart analytics and reminders, iterating on App Store feedback."
       ]
     },
@@ -262,6 +262,7 @@
       tiles: sec.querySelector(".tiles"),
       spine: sec.querySelector(".spine")
     })).filter(x => x.tiles && x.spine);
+    const TOUCH = 8;                     // knot radius + spark radius
     let queued = false;
     function update() {
       queued = false;
@@ -281,8 +282,10 @@
         tiles.classList.toggle("done", f >= 0.999);
         tiles.querySelectorAll(".t").forEach(t => {
           const n = t.querySelector(".node");
-          // the knot is centred on the bottom edge of its string
-          t.classList.toggle("lit", !!n && n.getBoundingClientRect().bottom <= head);
+          // The knot (8px) is centred on the bottom edge of its string, and the
+          // spark riding the gold's leading edge is 8px too: the string lights
+          // the moment the two circles touch, i.e. centres 8px apart.
+          t.classList.toggle("lit", !!n && n.getBoundingClientRect().bottom - TOUCH <= head);
         });
       }
     }

@@ -51,14 +51,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---- shell ---------------------------------------------------------------- */
 .wrap { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto;
         padding: 26px clamp(18px, 3.5vw, 40px) 60px; }
-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.pills { margin-left: auto; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-.pill { background-color: var(--card); border-radius: 99px; padding: 8px 16px; font-size: 13.5px;
-        border: 1px solid var(--line); color: var(--ink2); transition: transform .16s; }
-.pill:hover { border-color: var(--line2); transform: translateY(-1px); }
-.pill.dark { background-color: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-.grid { max-width: 1080px; margin: 18px auto 0; }
+.grid { max-width: 1080px; margin: 14px auto 0; }
 
 /* ---- cards ------------------------------------------------------------------ */
 .t { position: relative; background-color: var(--card); border-radius: var(--r); padding: var(--pad);
@@ -109,7 +103,9 @@ h1 em { font-style: normal; color: var(--ac); }
 .bl i { color: var(--ac); font-style: normal; flex: none; }
 
 /* ---- intro: hero beside education ------------------------------------------ */
-.intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--gap); }
+/* hero a little narrower than education: measured, this is the split where
+   neither card forces the row taller (386px, down from 437px at 1.3:1) */
+.intro { display: grid; grid-template-columns: .9fr 1fr; gap: var(--gap); }
 .hero, .edu { align-self: stretch; }
 .edu { display: flex; flex-direction: column; }
 .edustats { display: flex; gap: 34px; margin-top: 18px; }
