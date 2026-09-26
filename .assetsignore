@@ -1,6 +1,0 @@
-# served from this folder, so keep the tooling off the website
-.git
-.gitignore
-.assetsignore
-.wrangler
-wrangler.jsonc
