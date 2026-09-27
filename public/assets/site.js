@@ -114,7 +114,7 @@
     },
     uni: {
       kicker: "Web app · Live", title: "Uni Planner",
-      meta: "2026 · works offline",
+      meta: "2026 · live on the web",
       problem: "A semester lives in five places: a syllabus PDF, a calendar, a to-do app, a spreadsheet of grades, and memory.",
       approach: "One offline-first app holding all of it. Local storage is the source of truth so it works without a connection; sync is optional rather than required.",
       outcome: "Runs live, covered by Vitest unit tests and Playwright end-to-end runs.",
@@ -150,9 +150,11 @@
       '<div class="fstep"><b>' + String(i + 1).padStart(2, "0") + '</b>' + esc(s) +
       '<span class="fpulse" style="animation-delay:' + (i * 0.32).toFixed(2) + 's"></span></div>').join("") + '</div>';
     $("csg").innerHTML = c.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join("");
-    $("csl").innerHTML = '<div class="lk">' + c.links.map(([label, href]) => href
-      ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>'
-      : '<span class="priv">🔒 ' + esc(label) + '</span>').join("") + '</div>';
+    // only public links are shown; a project with none drops the section
+    const pub = c.links.filter(([, href]) => href);
+    $("cslk").hidden = !pub.length;
+    $("csl").innerHTML = pub.length ? '<div class="lk">' + pub.map(([label, href]) =>
+      '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>').join("") + '</div>' : "";
     $("csb").innerHTML = c.bullets.map(b => '<div class="bl"><i>›</i><span>' + esc(b) + '</span></div>').join("");
     $("csshots").innerHTML = c.shots
       ? '<div class="csq"><h3>In the app</h3><div class="shots">' + c.shots.map(([src, alt]) =>

@@ -92,7 +92,6 @@ h1 em { font-style: normal; color: var(--ac); }
   color: var(--dim); display: inline-flex; align-items: center; gap: 5px; transition: transform .16s; }
 .lk a { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 42%, transparent); }
 .lk a:hover { transform: translateY(-1px); }
-.lk span.priv { color: var(--faint); border-style: dashed; }
 .open-cs { margin-top: 12px; font-size: 12px; color: var(--ac); font-weight: 500; display: inline-flex; gap: 6px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .tag { border: 1px solid var(--line2); border-radius: 7px; padding: 3px 9px; font-size: 11.5px; color: var(--dim); }
