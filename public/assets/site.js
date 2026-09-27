@@ -34,10 +34,10 @@
     ecobee: {
       kicker: "Co-op · Smart home iOS", title: "ecobee — iOS Engineer",
       meta: "May 2025 – Aug 2026 · 16-month co-op",
-      problem: "Shipping into an app that runs in millions of homes means a bug is expensive and coordination across platforms is the real work.",
-      approach: "Broke an epic into 30+ tickets across iOS and Android, wrote XCTest coverage for every feature, and kept the CI pipeline green so releases stayed boring.",
+      problem: "Smart camera owners need to see what actually happened at their door — a person, a package — not just that something moved. And every change ships into an app used across 2M+ homes, so it has to be tested, coordinated across platforms, and built to last.",
+      approach: "Rebuilt the smart camera Activity Feed in Swift and SwiftUI to surface person and package detection alongside motion, fetching events through client-side GraphQL queries and reviewing backend schemas against iOS standards. Around the features: led a 3+ sprint epic across the iOS and Android teams, wrote XCTest coverage for everything I shipped, kept CircleCI green, and refactored legacy screens into reusable SwiftUI components.",
       outcome: "Contributed to 8+ features in an app used across 2M+ homes, including the revamped smart camera Activity Feed.",
-      flow: ["Epic → 30+ tickets", "iOS + Android", "Swift · GraphQL", "XCTest + CircleCI", "2M+ homes"],
+      flow: ["Camera detects an event", "Person · package · motion", "GraphQL query", "SwiftUI Activity Feed", "XCTest + CircleCI", "Shipped to 2M+ homes"],
       tags: ["Swift", "SwiftUI", "GraphQL", "Xcode", "CircleCI", "Jira", "Figma"],
       links: [["Private — employer codebase", null]],
       bullets: [
@@ -65,17 +65,12 @@
     ihsan: {
       kicker: "Featured · iOS app", title: "Ihsan",
       meta: "2023 – now · founder · App Store",
-      problem: "Prayer times depend on where you are and which calculation method you follow. Most apps hard-code one method, or get the maths wrong away from major cities.",
-      approach: "A location-aware scheduling engine that supports multiple calculation methods worldwide, with the compass and widgets built on native frameworks so they work without opening the app.",
-      outcome: "Nearly 1,000 people use it, with a 5.0 rating from 27 App Store reviews. Founded and run solo since 2023.",
-      flow: ["Device location", "Calculation method", "Prayer schedule", "Widgets & haptic Qibla"],
+      problem: "Staying consistent with prayer and worship through a busy day is hard, and most apps stop at a timetable — often one that assumes a single calculation method.",
+      approach: "A companion rather than a timetable. Location-aware prayer times across calculation methods worldwide, then support for the rest of the day's worship: a Qibla compass, a prayer tracker with reminders, and home- and lock-screen widgets that keep it all a glance away.",
+      outcome: "Nearly 1,000 people use it, with a 5.0 rating from 27 App Store reviews. Founded in 2023 and run with a friend.",
+      flow: ["Your location", "Calculation method", "Prayer times", "Tracker & reminders", "Qibla & widgets"],
       tags: ["Swift", "SwiftUI", "WidgetKit", "CoreLocation", "Figma"],
-      links: [["App Store", "https://apps.apple.com/us/app/ihsan/id6498401513"], ["ihsanpath.com", "https://www.ihsanpath.com"]],
-      shots: [
-        ["assets/img/ihsan-prayer-times.jpg", "Ihsan showing today's prayer times"],
-        ["assets/img/ihsan-qibla-compass.jpg", "Ihsan's Qibla compass"],
-        ["assets/img/ihsan-prayer-tracker.jpg", "Ihsan's prayer tracker"]
-      ],
+      links: [["App Store", "https://apps.apple.com/us/app/ihsan/id6498401513"]],
       bullets: [
         "Founded and lead an iOS prayer-times app at nearly 1,000 users, owning its roadmap and architecture.",
         "Built location-aware scheduling with CoreLocation supporting multiple calculation methods worldwide, plus a haptic Qibla compass and WidgetKit home- and lock-screen widgets.",
@@ -100,7 +95,7 @@
     loyalty: {
       kicker: "Apple Wallet · Full-stack", title: "Digital Loyalty Card",
       meta: "May 2026 · built solo",
-      problem: "A student coffee cart ran loyalty on paper punch cards. Cards get lost, staff can't see redemption, and nobody wants another app.",
+      problem: "The club's coffee cart had no loyalty system at all. Going digital was the easiest and most effective way to start one: nothing to print or lose, and members already carry their phones.",
       approach: "Apple Wallet instead of an app. Passes are signed server-side and pushed over APNs, so a member's card updates on the lock screen the moment points change.",
       outcome: "Built and shipped solo, with an admin dashboard non-technical club members use to push updates to every member at once.",
       flow: ["Member self-registers", "PassKit signs the pass", "Points change", "APNs push", "Pass updates on lock screen"],
@@ -156,10 +151,6 @@
     $("csl").innerHTML = pub.length ? '<div class="lk">' + pub.map(([label, href]) =>
       '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>').join("") + '</div>' : "";
     $("csb").innerHTML = c.bullets.map(b => '<div class="bl"><i>›</i><span>' + esc(b) + '</span></div>').join("");
-    $("csshots").innerHTML = c.shots
-      ? '<div class="csq"><h3>In the app</h3><div class="shots">' + c.shots.map(([src, alt]) =>
-          '<img src="' + src + '" alt="' + esc(alt) + '" width="406" height="880" loading="lazy">').join("") + '</div></div>'
-      : "";
     if (!cs.classList.contains("on")) {
       returnFocus = document.activeElement;
       cs.classList.add("on");
