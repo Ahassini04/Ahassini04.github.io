@@ -34,11 +34,11 @@
     ecobee: {
       kicker: "Co-op · Smart home iOS", title: "ecobee — iOS Engineer",
       meta: "May 2025 – Aug 2026 · 16-month co-op",
-      problem: "Smart camera owners need to see what actually happened at their door — a person, a package — not just that something moved. And every change ships into an app used across 2M+ homes, so it has to be tested, coordinated across platforms, and built to last.",
-      approach: "Rebuilt the smart camera Activity Feed in Swift and SwiftUI to surface person and package detection alongside motion, fetching events through client-side GraphQL queries and reviewing backend schemas against iOS standards. Around the features: led a 3+ sprint epic across the iOS and Android teams, wrote XCTest coverage for everything I shipped, kept CircleCI green, and refactored legacy screens into reusable SwiftUI components.",
+      problem: "ecobee's smart security app runs in 2M+ homes, so every feature has to be dependable: a regression reaches a lot of people, and the work often spans iOS, Android and the backend.",
+      approach: "I worked across ecobee's smart security app. One example: I rebuilt the smart camera Activity Feed in Swift and SwiftUI so it surfaces person and package detection alongside motion. Beyond that, I contributed to 8+ features — writing client-side GraphQL queries and reviewing backend schemas against iOS standards, leading a 3+ sprint epic across the iOS and Android teams, covering everything I shipped with XCTest, keeping CircleCI green, and refactoring legacy code into reusable SwiftUI components.",
       outcome: "Contributed to 8+ features in an app used across 2M+ homes, including the revamped smart camera Activity Feed.",
       flow: ["Camera detects an event", "Person · package · motion", "GraphQL query", "SwiftUI Activity Feed", "XCTest + CircleCI", "Shipped to 2M+ homes"],
-      tags: ["Swift", "SwiftUI", "GraphQL", "Xcode", "CircleCI", "Jira", "Figma"],
+      tags: ["Swift", "SwiftUI", "GraphQL", "Xcode", "CircleCI", "Jira"],
       links: [["Private — employer codebase", null]],
       bullets: [
         "Contributed to 8+ features in ecobee's smart home app, used across 2M+ homes, including revamping the smart camera Activity Feed in Swift and SwiftUI to surface person and package detection events alongside motion.",
