@@ -20,15 +20,15 @@
       kicker: "Current", title: "Scholaris — University of Toronto Libraries",
       meta: "Sept 2026 – Apr 2027 · Repository Development",
       problem: "Canadian institutions each running their own research repository duplicates infrastructure and fragments discovery.",
-      approach: "One shared national service on DSpace. I test and triage tooling issues across upgrades, script metadata checks against the DSpace REST API, and contribute fixes back to the open-source project.",
-      outcome: "Supports a national service used by 30 Canadian institutions.",
-      flow: ["Institution deposits", "DSpace repository", "REST API metadata checks", "Scholaris shared service", "30 institutions"],
-      tags: ["Python", "Java", "UNIX", "Git", "DSpace"],
+      approach: "One shared national service on DSpace, with every instance running in Docker. I test and triage tooling issues across upgrades and validate metadata through the DSpace REST API. I also built a Python automation that pulls each institution's spreadsheet through the Google Sheets API, converts it into XML config files that are tested and deployed to that institution's production DSpace instance, and writes the changes back to the sheet, so the two stay in sync without hours of manual conversion.",
+      outcome: "Supports a national service used by 30 Canadian institutions, and replaced manual spreadsheet-to-config conversions with an automated two-way sync.",
+      flow: ["Institution spreadsheet", "Google Sheets API", "Python converts to XML configs", "Tested, deployed to DSpace", "Changes synced back"],
+      tags: ["Python", "Java", "Google Cloud", "Docker", "DSpace"],
       links: [["Scholaris", "https://scholaris.ca"], ["DSpace on GitHub", "https://github.com/DSpace/DSpace"]],
       bullets: [
-        "Maintain and test Scholaris, a national shared repository service built on DSpace and used by 30 Canadian institutions, testing and triaging feature requests, upgrades, and issues in repository tooling.",
-        "Retrieve and validate repository metadata through the DSpace REST API, scripting requests in Python to pull collection and item records.",
-        "Contribute to the open-source DSpace project on GitHub, working in Java across a UNIX-based stack."
+        "Maintain and test Scholaris, a national repository service built on DSpace for 30 Canadian institutions, triaging feature requests, upgrades, and issues, and validating metadata via the DSpace REST API.",
+        "Built a two-way Python automation syncing institutions' spreadsheets with their DSpace repositories via the Google Sheets API, converting sheets to XML configs tested and deployed to production and writing changes back, saving hours of manual work.",
+        "Contribute to the open-source DSpace project on GitHub, working in Java across a Docker-based UNIX stack."
       ]
     },
     ecobee: {
@@ -44,7 +44,7 @@
         "Contributed to 8+ features in ecobee's smart home app, used across 2M+ homes, including revamping the smart camera Activity Feed in Swift and SwiftUI to surface person and package detection events alongside motion.",
         "Wrote client-side GraphQL queries and reviewed backend schemas on GitHub against iOS standards.",
         "Led an epic spanning 3+ sprints across both the iOS and Android teams, breaking the work into 30+ Jira tickets and coordinating delivery between platforms.",
-        "Authored XCTest unit tests for every feature delivered and maintained CircleCI pipeline health, diagnosing and resolving failing builds.",
+        "Authored XCTest unit tests for every feature delivered and maintained continuous integration (CircleCI) pipeline health, diagnosing and resolving failing builds.",
         "Resolved bugs and refactored legacy code, rebuilding reusable SwiftUI components shared across screens."
       ]
     },
