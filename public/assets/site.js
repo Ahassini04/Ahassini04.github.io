@@ -21,14 +21,14 @@
       meta: "Sept 2026 – Apr 2027 · Repository Development",
       problem: "Canadian institutions each running their own research repository duplicates infrastructure and fragments discovery.",
       approach: "One shared national service on DSpace, with every instance running in Docker. I test and triage tooling issues across upgrades and validate metadata through the DSpace REST API. I also built a Python automation that pulls each institution's spreadsheet through the Google Sheets API, converts it into XML config files that are tested and deployed to that institution's production DSpace instance, and writes the changes back to the sheet, so the two stay in sync without hours of manual conversion.",
-      outcome: "Supports a national service used by 30 Canadian institutions, and replaced manual spreadsheet-to-config conversions with an automated two-way sync.",
+      outcome: "Config updates that took about an hour by hand now take two minutes (~97% faster), for all 30 institutions on the shared service.",
       flow: ["Institution spreadsheet", "Google Sheets API", "Python converts to XML configs", "Tested, deployed to DSpace", "Changes synced back"],
       tags: ["Python", "Java", "Google Cloud", "Docker", "DSpace"],
       links: [["Scholaris", "https://scholaris.ca"], ["DSpace on GitHub", "https://github.com/DSpace/DSpace"]],
       bullets: [
-        "Maintain and test Scholaris, a national repository service built on DSpace for 30 Canadian institutions, triaging feature requests, upgrades, and issues, and validating metadata via the DSpace REST API.",
-        "Built a two-way Python automation syncing institutions' spreadsheets with their DSpace repositories via the Google Sheets API, converting sheets to XML configs tested and deployed to production and writing changes back, saving hours of manual work.",
-        "Contribute to the open-source DSpace project on GitHub, working in Java across a Docker-based UNIX stack."
+        "Cut config updates from 1 hour to 2 minutes (~97%) for all 30 institutions by building a two-way Python sync between their spreadsheets (Google Sheets API), XML configs, and DSpace.",
+        "Keep a national research repository stable for 30 Canadian institutions by testing every release and triaging issues through the DSpace REST API.",
+        "Contribute to open-source DSpace in Java on a Docker-based Linux stack, and write technical documentation for every tool I build."
       ]
     },
     ecobee: {
@@ -36,16 +36,16 @@
       meta: "May 2025 – Aug 2026 · 16-month co-op",
       problem: "ecobee's smart security app runs in 2M+ homes, so every feature has to be dependable: a regression reaches a lot of people, and the work often spans iOS, Android and the backend.",
       approach: "I worked across ecobee's smart security app. One example: I rebuilt the smart camera Activity Feed in Swift and SwiftUI so it surfaces person and package detection alongside motion. Beyond that, I contributed to 8+ features — writing client-side GraphQL queries and reviewing backend schemas against iOS standards, leading a 3+ sprint epic across the iOS and Android teams, covering everything I shipped with XCTest, keeping CircleCI green, and refactoring legacy code into reusable SwiftUI components.",
-      outcome: "Contributed to 8+ features in an app used across 2M+ homes, including the revamped smart camera Activity Feed.",
+      outcome: "Shipped 8+ features to an app used across 2M+ homes. The revamped Activity Feed raised engagement, and a cross-platform epic planned for three sprints landed in two.",
       flow: ["Camera detects an event", "Person · package · motion", "GraphQL query", "SwiftUI Activity Feed", "XCTest + CircleCI", "Shipped to 2M+ homes"],
       tags: ["Swift", "SwiftUI", "GraphQL", "Xcode", "CircleCI", "Jira"],
       links: [["Private — employer codebase", null]],
       bullets: [
-        "Contributed to 8+ features in ecobee's smart home app, used across 2M+ homes, including revamping the smart camera Activity Feed in Swift and SwiftUI to surface person and package detection events alongside motion.",
-        "Wrote client-side GraphQL queries and reviewed backend schemas on GitHub against iOS standards.",
-        "Led an epic spanning 3+ sprints across both the iOS and Android teams, breaking the work into 30+ Jira tickets and coordinating delivery between platforms.",
-        "Authored XCTest unit tests for every feature delivered and maintained continuous integration (CircleCI) pipeline health, diagnosing and resolving failing builds.",
-        "Resolved bugs and refactored legacy code, rebuilding reusable SwiftUI components shared across screens."
+        "Increased smart camera Activity Feed engagement across 2M+ homes by rebuilding the feed in SwiftUI to surface person and package detection events alongside motion.",
+        "Delivered a 3-sprint epic in 2 sprints by splitting it into 30+ Jira tickets and coordinating the iOS and Android teams (Kotlin, Java).",
+        "Made Bluetooth device pairing more reliable by reworking the pairing flow in Swift.",
+        "Caught regressions before release with unit, integration, regression, performance, and end-to-end tests, run through fastlane on CircleCI.",
+        "Kept a large Swift and Objective-C codebase easier to change by refactoring legacy screens into reusable SwiftUI components and reviewing GraphQL schemas with backend engineers."
       ]
     },
     teaching: {
@@ -58,8 +58,9 @@
       tags: ["Calculus I", "Calculus II", "Linear Algebra I"],
       links: [["MAT186 · MAT187 · MAT223", null]],
       bullets: [
-        "Taught 150+ students across four terms and three courses (MAT186 Calculus I, MAT187 Calculus II, MAT223 Linear Algebra I), leading weekly tutorials of roughly 40 students.",
-        "Sustained 80%+ tutorial attendance by running office hours and giving individual feedback on problem sets, and supported fellow TAs with grading."
+        "Taught 150+ students calculus and linear algebra through clear communication and structured explanations, leading weekly tutorials, answering questions, and grading across four terms.",
+        "Encouraged critical thinking by breaking complex concepts into step-by-step approaches, using student feedback to build a supportive learning environment.",
+        "Selected as an undergraduate TA from a competitive pool of mainly graduate students."
       ]
     },
     ihsan: {
@@ -72,9 +73,10 @@
       tags: ["Swift", "SwiftUI", "WidgetKit", "CoreLocation", "Figma"],
       links: [["App Store", "https://apps.apple.com/us/app/ihsan/id6498401513"]],
       bullets: [
-        "Founded and lead an iOS prayer-times app at nearly 1,000 users, owning its roadmap and architecture.",
-        "Built location-aware scheduling with CoreLocation supporting multiple calculation methods worldwide, plus a haptic Qibla compass and WidgetKit home- and lock-screen widgets.",
-        "Designed a tracking dashboard with chart analytics and reminders, iterating on App Store feedback."
+        "Founded and grew an iOS prayer app to nearly 1,000 users, owning its roadmap, design, and every release through App Store Connect.",
+        "Kept a growing Swift codebase easy to change with MVVM, 20 view models, and protocol-based service interfaces.",
+        "Kept prayer times accurate as users travel with CoreLocation region monitoring across calculation methods worldwide.",
+        "Put the app a glance away with home-screen, lock-screen, and Control Center widgets and Siri Shortcuts, while still supporting iOS 15."
       ]
     },
     msr: {
@@ -87,9 +89,9 @@
       tags: ["Python", "Flask", "GPT-4o", "Veo 3.1", "OpenCV", "Next.js"],
       links: [["Private — hackathon build", null]],
       bullets: [
-        "Built an AI pipeline that detects and replaces inappropriate scenes in a film while preserving its plot, winning the Open Innovation track at a 101-participant hackathon with a team of 4.",
-        "Paired PySceneDetect with GPT-4o vision to flag scenes, regenerating each through Veo 3.1 to preserve narrative.",
-        "Added an audio filter for explicit language and wrapped the pipeline in a Flask API and Next.js frontend."
+        "Won the Open Innovation track among 101 participants with an AI pipeline that replaces inappropriate film scenes while preserving the plot.",
+        "Segmented films with PySceneDetect, flagged scenes with GPT-4o vision, and regenerated them with Veo 3.1.",
+        "Added an audio filter for explicit language, served through a Flask API and Next.js frontend."
       ]
     },
     loyalty: {
@@ -102,9 +104,9 @@
       tags: ["TypeScript", "Node.js", "Express", "Supabase", "Apple Wallet PassKit"],
       links: [["Private — built for a student club", null]],
       bullets: [
-        "Shipped solo a full-stack Apple Wallet loyalty platform for a student club's coffee cart.",
-        "Implemented PassKit signing and APNs push so passes auto-update as points are earned and redeemed.",
-        "Shipped a Supabase-backed admin dashboard on Railway with a live pass-design editor, letting non-technical club members push updates at once."
+        "Synced card balances to members' phones within seconds of every purchase with a custom HTTP/2 APNs client that multiplexes pushes over one connection.",
+        "Implemented Apple's 5-endpoint Wallet web service on a 6-table PostgreSQL schema, secured with HMAC-signed links and row-level security.",
+        "Let non-technical club members run it themselves with an admin dashboard for QR scanning and live card design, deployed on Railway."
       ]
     },
     uni: {
@@ -112,14 +114,14 @@
       meta: "2026 · live on the web",
       problem: "A semester lives in five places: a syllabus PDF, a calendar, a to-do app, a spreadsheet of grades, and memory.",
       approach: "One offline-first app holding all of it. Local storage is the source of truth so it works without a connection; sync is optional rather than required.",
-      outcome: "Runs live, covered by Vitest unit tests and Playwright end-to-end runs.",
+      outcome: "Runs live, and every push and pull request is checked by 108 unit tests and Playwright end-to-end tests in CI.",
       flow: ["Local-first store", "Calendar · Kanban · Courses", "Grade projection", "Optional Supabase sync"],
       tags: ["Next.js", "TypeScript", "Tailwind", "dnd-kit"],
       links: [["school-organizer.pages.dev", "https://school-organizer.pages.dev"]],
       bullets: [
-        "Calendar, kanban board, per-course pages and grade projection in one app.",
-        "Offline-first, with optional Supabase sync.",
-        "Vitest unit tests and Playwright end-to-end runs."
+        "Verified every push and pull request with a GitHub Actions pipeline running lint, type checks, 108 Vitest unit tests, and Playwright end-to-end tests.",
+        "Wrote unit tests for the tricky date and grade logic, like recurring classes over reading week and GPA boundaries.",
+        "Made storage swappable without UI changes through one adapter over offline IndexedDB and optional Supabase sync."
       ]
     }
   };
