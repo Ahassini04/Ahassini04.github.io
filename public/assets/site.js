@@ -24,11 +24,11 @@
       outcome: "Config updates that took about an hour by hand now take two minutes (~97% faster), for all 30 institutions on the shared service.",
       flow: ["Institution spreadsheet", "Google Sheets API", "Python converts to XML configs", "Tested, deployed to DSpace", "Changes synced back"],
       tags: ["Python", "Java", "Google Cloud", "Docker", "DSpace"],
-      links: [["Scholaris", "https://scholaris.ca"], ["DSpace on GitHub", "https://github.com/DSpace/DSpace"]],
+      links: [["Scholaris", "https://scholaris.ca"], ["DSpace", "https://github.com/DSpace/DSpace"]],
       bullets: [
         "Cut config updates from 1 hour to 2 minutes (~97%) for all 30 institutions by building a two-way Python sync between their spreadsheets (Google Sheets API), XML configs, and DSpace.",
         "Keep a national research repository stable for 30 Canadian institutions by testing every release and triaging issues through the DSpace REST API.",
-        "Contribute to open-source DSpace in Java on a Docker-based Linux stack, and write technical documentation for every tool I build."
+        "Linked all 30 institutions' standardized config sheets to DSpace through the Google Sheets API, removing manual steps, and write technical documentation for every tool I build."
       ]
     },
     ecobee: {
@@ -71,7 +71,7 @@
       outcome: "Nearly 1,000 people use it, with a 5.0 rating from 27 App Store reviews. Founded in 2023 and run with a friend.",
       flow: ["Your location", "Calculation method", "Prayer times", "Tracker & reminders", "Qibla & widgets"],
       tags: ["Swift", "SwiftUI", "WidgetKit", "CoreLocation", "Figma"],
-      links: [["App Store", "https://apps.apple.com/us/app/ihsan/id6498401513"]],
+      links: [["App Store", "https://apps.apple.com/us/app/ihsan/id6498401513"], ["ihsanpath.com", "https://www.ihsanpath.com"], ["Website code", "https://github.com/Ahassini04/ihsan-website"]],
       bullets: [
         "Founded and grew an iOS prayer app to nearly 1,000 users, owning its roadmap, design, and every release through App Store Connect.",
         "Kept a growing Swift codebase easy to change with MVVM, 20 view models, and protocol-based service interfaces.",
@@ -87,7 +87,7 @@
       outcome: "Won the Open Innovation track at a 101-participant hackathon, built with a team of four.",
       flow: ["PySceneDetect splits", "GPT-4o scores", "Flagged scenes", "Veo 3.1 regenerates", "Film reassembled"],
       tags: ["Python", "Flask", "GPT-4o", "Veo 3.1", "OpenCV", "Next.js"],
-      links: [["Private — hackathon build", null]],
+      links: [["GitHub", "https://github.com/MaazGhazi/ummah"]],
       bullets: [
         "Won the Open Innovation track among 101 participants with an AI pipeline that replaces inappropriate film scenes while preserving the plot.",
         "Segmented films with PySceneDetect, flagged scenes with GPT-4o vision, and regenerated them with Veo 3.1.",
@@ -102,7 +102,7 @@
       outcome: "Built and shipped solo, with an admin dashboard non-technical club members use to push updates to every member at once.",
       flow: ["Member self-registers", "PassKit signs the pass", "Points change", "APNs push", "Pass updates on lock screen"],
       tags: ["TypeScript", "Node.js", "Express", "Supabase", "Apple Wallet PassKit"],
-      links: [["Private — built for a student club", null]],
+      links: [["GitHub", "https://github.com/Ahassini04/OSP-Digital-Card"]],
       bullets: [
         "Synced card balances to members' phones within seconds of every purchase with a custom HTTP/2 APNs client that multiplexes pushes over one connection.",
         "Implemented Apple's 5-endpoint Wallet web service on a 6-table PostgreSQL schema, secured with HMAC-signed links and row-level security.",
@@ -117,7 +117,7 @@
       outcome: "Runs live, and every push and pull request is checked by 108 unit tests and Playwright end-to-end tests in CI.",
       flow: ["Local-first store", "Calendar · Kanban · Courses", "Grade projection", "Optional Supabase sync"],
       tags: ["Next.js", "TypeScript", "Tailwind", "dnd-kit"],
-      links: [["school-organizer.pages.dev", "https://school-organizer.pages.dev"]],
+      links: [["school-organizer.pages.dev", "https://school-organizer.pages.dev"], ["GitHub", "https://github.com/Ahassini04/school-organizer"]],
       bullets: [
         "Verified every push and pull request with a GitHub Actions pipeline running lint, type checks, 108 Vitest unit tests, and Playwright end-to-end tests.",
         "Wrote unit tests for the tricky date and grade logic, like recurring classes over reading week and GPA boundaries.",

@@ -1,5 +1,5 @@
 // Cloudflare Pages config for the portfolio (live at https://ahmedhassini.pages.dev).
-// Everything in public/ is the website; everything outside it stays private.
+// Everything in public/ is the website.
 // Deploy from this folder with:  npx wrangler pages deploy
 {
   "name": "ahmedhassini",
